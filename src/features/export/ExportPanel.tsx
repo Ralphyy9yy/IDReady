@@ -103,6 +103,10 @@ export function ExportPanel({
       const { createMixedSheetPdf } = await import('../../services/export/pdf')
       createMixedSheetPdf(collection, settings).save(`IDReady-${settings.paper.id}.pdf`)
     })
+  const addPhoto = () => {
+    onPhotosChange(collection)
+    onAddPhoto()
+  }
   return (
     <div className="export-layout">
       {inspecting && (
@@ -112,6 +116,20 @@ export function ExportPanel({
           onClose={() => setInspecting(null)}
         />
       )}
+      <div className="export-photo-toolbar" aria-label="Photos on this sheet">
+        <div>
+          <strong>
+            {collection.length} {collection.length === 1 ? 'photo' : 'photos'} on this sheet
+          </strong>
+          <span>
+            {totalCopies} {totalCopies === 1 ? 'copy' : 'copies'} · Each photo can have its own size
+            and copy count.
+          </span>
+        </div>
+        <button className="button secondary" disabled={collection.length >= 20} onClick={addPhoto}>
+          Add another photo
+        </button>
+      </div>
       <div className="export-grid">
         <section className="sheet-area export-preview" aria-label="Printable sheet preview">
           <div className="review-view-switch">
@@ -380,20 +398,7 @@ export function ExportPanel({
                       )}
                     </div>
                   ))}
-                  <button
-                    className="button secondary full"
-                    disabled={collection.length >= 20}
-                    onClick={() => {
-                      onPhotosChange(collection)
-                      onAddPhoto()
-                    }}
-                  >
-                    Add another photo
-                  </button>
-                  <p>
-                    {collection.length} {collection.length === 1 ? 'photo' : 'photos'} ·{' '}
-                    {totalCopies} copies. Add up to 20 photos, then edit each normally.
-                  </p>
+                  <p>Add up to 20 photos using the button above.</p>
                 </div>
                 <div className="paper-settings" hidden={layoutView !== 'paper'}>
                   <h2>Paper settings</h2>

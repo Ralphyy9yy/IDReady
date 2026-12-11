@@ -138,14 +138,13 @@ test('export toolbar never overlaps scrollable controls and final buttons are re
     await add.scrollIntoViewIfNeeded()
     const toolbarBox = (await toolbar.boundingBox())!,
       scrollBox = (await scroll.boundingBox())!,
+      exportGridBox = (await page.locator('.export-grid').boundingBox())!,
       buttonBox = (await add.boundingBox())!
     expect(scrollBox.y).toBeGreaterThanOrEqual(toolbarBox.y + toolbarBox.height - 1)
-    if (viewport.width > 760) {
-      expect(buttonBox.y).toBeGreaterThanOrEqual(scrollBox.y)
-      expect(buttonBox.y + buttonBox.height).toBeLessThanOrEqual(scrollBox.y + scrollBox.height)
-    }
+    expect(buttonBox.y + buttonBox.height).toBeLessThanOrEqual(exportGridBox.y)
     await page.getByRole('button', { name: 'Paper settings', exact: true }).click()
     await expect(page.getByRole('combobox', { name: 'Paper', exact: true })).toBeVisible()
+    await expect(add).toBeVisible()
     expect(await scroll.evaluate((element) => element.scrollTop)).toBeLessThan(5)
     await page.getByRole('button', { name: 'Photos', exact: true }).click()
     await page.screenshot({

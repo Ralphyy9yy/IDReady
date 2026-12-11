@@ -14,7 +14,7 @@ This is best-effort recovery: changes made immediately before a crash, unapplied
 
 ### Mixed-photo sheets
 
-On Export, open Layout and choose **Add another photo**. Finish the next photo in the editor and return to Export to combine it with the previous photos. Each retains its finished crop, border, name tag, dimensions, and individual copy count. The preview and PDF share the same automatic arrangement; oversized photos block PDF export rather than being silently omitted. Collections support up to 20 photos with up to 100 copies each.
+On Export, choose **Add another photo** above the print preview. Finish the next photo in the editor and return to Export to combine it with the previous photos. Each retains its finished crop, border, name tag, dimensions, and individual copy count. The preview and PDF share the same automatic arrangement; oversized photos block PDF export rather than being silently omitted. Collections support up to 20 photos with up to 100 copies each.
 
 Choose **Save sheet draft** to store the complete collection in this browser, including original and processed images, editable adjustments, quantities, order and paper settings. Resume it from the draft gallery after reload. **Save photo draft** stores only the current photo and never overwrites a sheet draft. Browser storage can be cleared or become full, so keep downloaded PDFs as backups. PNG/JPEG downloads apply to the currently edited photo.
 
