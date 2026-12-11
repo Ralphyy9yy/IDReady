@@ -8,7 +8,7 @@ Photo processing runs in the browser. No account, database, backend, or paid API
 
 ### Crash recovery
 
-Applied photo edits and complete mixed-photo sheets are copied to local IndexedDB after about 1.2 seconds without changes. After reopening or refreshing, choose **Restore recovery** to continue editing or **Discard recovery** to delete that copy (confirmation required). Recovery copies are separate from named saved drafts and do not appear in the draft gallery or its count. Restored work remains unsaved until you explicitly save a draft.
+Applied photo edits and complete mixed-photo sheets are copied to local IndexedDB after about 1.2 seconds without changes. After reopening or refreshing, expand **Recover previous work** to see a preview, photo count, and saved time for each copy. Choose **Restore recovery** to continue editing, **Discard recovery** to delete one copy, or **Discard all recoveries** to clear multiple copies; discarding requires confirmation. Recovery copies are separate from named saved drafts and do not appear in the draft gallery or its count. Restored work remains unsaved until you explicitly save a draft.
 
 This is best-effort recovery: changes made immediately before a crash, unapplied cleanup/crop sessions, and work interrupted during processing may be missing. Browser storage can be full, unavailable, cleared or evicted. Copies contain personal photos, remain on this browser/device until discarded or local data is cleared, and are not uploaded. Download photos or PDFs for important work; those downloads are not editable drafts.
 

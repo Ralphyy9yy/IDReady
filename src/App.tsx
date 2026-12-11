@@ -21,6 +21,7 @@ import {
   saveDraft,
 } from './services/storage/db'
 import { DraftGallery } from './features/drafts/DraftGallery'
+import { RecoveryPanel } from './features/drafts/RecoveryPanel'
 import { PairBuilder } from './features/editor/PairBuilder'
 import { CustomSize } from './features/editor/CustomSize'
 import { defaultSheetSettings, sameAsaPair } from './features/drafts/state'
@@ -572,6 +573,33 @@ export default function App() {
       setStatus('Could not delete this draft. Please retry.')
     }
   }
+  const discardRecovery = async (id: string) => {
+    if (
+      !window.confirm('Discard this recovery copy? This cannot be undone. Saved drafts are kept.')
+    )
+      return
+    try {
+      await deleteDraft(id)
+      setRecoveries((items) => items.filter((copy) => copy.id !== id))
+    } catch {
+      setRecoveryStatus('Could not discard the recovery copy. Please retry.')
+    }
+  }
+  const clearRecoveries = async () => {
+    if (
+      !window.confirm(
+        `Discard all ${recoveries.length} recovery copies? This cannot be undone. Saved drafts are kept.`,
+      )
+    )
+      return
+    try {
+      for (const item of recoveries) await deleteDraft(item.id)
+      setRecoveries([])
+    } catch {
+      setRecoveries(await listRecoveries().catch(() => recoveries))
+      setRecoveryStatus('Could not discard every recovery copy. Please retry.')
+    }
+  }
   const save = async (wholeSheet = false) => {
     if (!sourceBlob || !image || saving || processing || pendingEdits) return
     const candidate = drafts.find((item) => item.id === activeDraft)
@@ -696,44 +724,13 @@ export default function App() {
         ))}
       </nav>
       <main>
-        {!!recoveries.length && (
-          <section className="notice" aria-label="Recover previous work">
-            <h2>Recover previous work</h2>
-            <p>
-              Applied edits were saved locally. Unapplied cleanup strokes are not included. Restore
-              a copy or discard it below.
-            </p>
-            {recoveries.map((item) => (
-              <div key={item.id}>
-                <span>
-                  {new Date(item.updatedAt ?? item.createdAt).toLocaleString()} ·{' '}
-                  {item.sheet?.photos.length ?? 1} photo(s){' '}
-                </span>
-                <button className="button secondary" onClick={() => void resume(item.id)}>
-                  Restore recovery
-                </button>
-                <button
-                  className="button secondary"
-                  onClick={async () => {
-                    if (
-                      !window.confirm(
-                        'Discard this recovery copy? This cannot be undone. Saved drafts are kept.',
-                      )
-                    )
-                      return
-                    try {
-                      await deleteDraft(item.id)
-                      setRecoveries((items) => items.filter((copy) => copy.id !== item.id))
-                    } catch {
-                      setRecoveryStatus('Could not discard the recovery copy. Please retry.')
-                    }
-                  }}
-                >
-                  Discard recovery
-                </button>
-              </div>
-            ))}
-          </section>
+        {stage === 'add' && (
+          <RecoveryPanel
+            recoveries={recoveries}
+            onRestore={(id) => void resume(id)}
+            onDiscard={discardRecovery}
+            onClearAll={clearRecoveries}
+          />
         )}
         {recoveryStatus && (
           <p role="status">
