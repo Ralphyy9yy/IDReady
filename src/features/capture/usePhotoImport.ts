@@ -1,5 +1,5 @@
 import type { RefObject } from 'react'
-import { validateImage } from '../../lib/validation/image'
+import { prepareImage } from '../../lib/validation/image'
 
 interface PhotoImportOptions {
   input: RefObject<HTMLInputElement | null>
@@ -12,8 +12,7 @@ export function usePhotoImport({ input, onLoad, onError }: PhotoImportOptions) {
   return async (file?: File) => {
     if (!file) return
     try {
-      await validateImage(file)
-      await onLoad(file)
+      await onLoad(await prepareImage(file))
     } catch (error) {
       onError(error instanceof Error ? error.message : 'Invalid image.')
     } finally {

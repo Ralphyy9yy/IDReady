@@ -827,12 +827,12 @@ export default function App() {
             >
               <ImagePlus />
               <strong>Drop a photo here</strong>
-              <span>JPEG, PNG or WebP · up to 25 MB</span>
+              <span>JPEG, PNG, WebP or HEIC · up to 25 MB</span>
               <input
                 ref={input}
                 hidden
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
                 onChange={(e) => void choose(e.target.files?.[0])}
               />
             </label>

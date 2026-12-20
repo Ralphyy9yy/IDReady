@@ -48,7 +48,7 @@ Screenshots captured from the running application. Some controls have changed si
 ## Features
 
 - Camera capture with front/rear camera preference, countdown, retake, and upload fallback.
-- JPEG, PNG, and WebP imports with file-signature validation.
+- JPEG, PNG, WebP, and HEIC/HEIF imports with file-signature validation. HEIC/HEIF photos are converted to JPEG locally in the browser before editing.
 - Local person segmentation with a white background and before/after review.
 - Optional face detection to suggest an initial crop.
 - Final photo check in Export enlarges the actual download image and summarizes dimensions, pixels, estimated source detail, border, and name tag. Inspect framing and text manually before printing.
@@ -268,7 +268,7 @@ npm test
 npm run build
 ```
 
-The unit suite has 20 tests covering conversions, DPI rounding, crop scale, effective source resolution, printable bounds, multi-page quantities, safe cutting guides, name-tag transform consistency, generated PDF page/placement dimensions, and exact calibration-square dimensions across all paper presets and orientations.
+The unit suite covers image-import validation, conversions, DPI rounding, crop scale, effective source resolution, printable bounds, multi-page quantities, safe cutting guides, name-tag transform consistency, generated PDF page/placement dimensions, and exact calibration-square dimensions across all paper presets and orientations.
 
 The Playwright suite runs against the production build with synthetic image fixtures. It exercises multiple drafts and restored edits, custom sizes, ASA pairing, page navigation, name tags, PDF downloads, real offline worker segmentation with no remote requests, cleanup, missing-model failure/retry, simulated camera denial, and mobile horizontal overflow.
 
@@ -292,7 +292,7 @@ Browser tests validate behavior with synthetic inputs; they do not certify portr
 
 ## Known limitations
 
-- HEIC imports are unsupported. Inputs are limited to 25 MB and 40 megapixels; decoded dimensions are checked after browser decoding.
+- Inputs are limited to 25 MB and 40 megapixels; decoded dimensions are checked after browser decoding. HEIC/HEIF conversion can be slower on older phones and may fail for unusual files; export a JPEG from your photo app in that case.
 - Browsers without compatible workers/OffscreenCanvas use main-thread inference and may briefly pause the UI.
 - The segmentation model can lose fine hair or translucent edges. Manual cleanup uses a working copy capped at 1600 px; applying it replaces the processed image at that resolution. Restore reveals original pixels, which can also restore the original background.
 - Face detection is crop assistance, not biometric or document-compliance validation.
@@ -307,7 +307,7 @@ Browser tests validate behavior with synthetic inputs; they do not certify portr
 | Camera unavailable | Use HTTPS, allow permission, close other camera apps, or upload instead |
 | Background removal fails offline | Reconnect, verify/redownload AI assets, reopen the app, then retry offline |
 | An older interface remains after deployment | Close all tabs for the site and reopen online to activate the update |
-| HEIC or corrupt file is rejected | Export a JPEG, PNG, or WebP from your photo app |
+| HEIC conversion or image decoding fails | Export a JPEG, PNG, or WebP from your photo app |
 | Copies exceed one sheet | Reduce quantity or use the generated multi-page PDF |
 | Printed size is incorrect | Match paper size and disable scaling in the PDF print dialog |
 | Draft is missing | Check the same device, browser, and origin; site-data clearing can remove it |

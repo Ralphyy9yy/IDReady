@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeftRight, ImagePlus, RotateCcw } from 'lucide-react'
-import { validateImage } from '../../lib/validation/image'
+import { prepareImage } from '../../lib/validation/image'
 import { canvasToBlob, decodeImage, drawPhoto } from '../../services/image-processing/render'
 import type { AsaPair, Transform } from '../../types'
 
@@ -119,8 +119,8 @@ export function PairBuilder({
     setLoading((old) => old.map((value, i) => (i === index ? true : value)))
     setError('')
     try {
-      await validateImage(file)
-      const image = await decodeImage(file)
+      const photo = await prepareImage(file)
+      const image = await decodeImage(photo)
       if (!mounted.current || ticket !== jobs.current[index]) {
         image.close()
         return
@@ -132,9 +132,7 @@ export function PairBuilder({
       owned.current[index]?.close()
       owned.current[index] = image
       updateSlots((old) =>
-        old.map((item, i) =>
-          i === index ? { image, photo: file, transform: { ...initial } } : item,
-        ),
+        old.map((item, i) => (i === index ? { image, photo, transform: { ...initial } } : item)),
       )
       setSelected(index)
     } catch (e) {
@@ -162,7 +160,7 @@ export function PairBuilder({
               aria-label={`Person ${index + 1}`}
               type="file"
               disabled={busy}
-              accept="image/jpeg,image/png,image/webp"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
               onChange={(event) => {
                 void upload(index, event.target.files?.[0])
                 event.target.value = ''
