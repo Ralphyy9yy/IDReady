@@ -697,12 +697,17 @@ export default function App() {
   }
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Skip to photo workspace
+      </a>
       <Background />
       <AppHeader offlineReady={offlineReady} onHome={goHome} onSettings={() => setSettings(true)} />
       <nav className="steps" aria-label="Progress">
         {(['add', 'edit', 'export'] as Stage[]).map((s, i) => (
           <button
             key={s}
+            aria-label={`${i + 1} ${s === 'add' ? 'Add photo' : s === 'edit' ? 'Edit photo' : 'Arrange and export'}`}
+            aria-current={stage === s ? 'step' : undefined}
             className={
               stage === s ? 'active' : sourceBlob && ['add', 'edit'].includes(s) ? 'done' : ''
             }
@@ -719,11 +724,16 @@ export default function App() {
             disabled={s !== 'add' && !sourceBlob}
           >
             <span>{i + 1}</span>
-            {s === 'add' ? 'Add photo' : s === 'edit' ? 'Edit photo' : 'Arrange & export'}
+            <strong className="step-label-desktop">
+              {s === 'add' ? 'Add photo' : s === 'edit' ? 'Edit photo' : 'Arrange & export'}
+            </strong>
+            <strong className="step-label-mobile" aria-hidden="true">
+              {s === 'add' ? 'Add' : s === 'edit' ? 'Edit' : 'Export'}
+            </strong>
           </button>
         ))}
       </nav>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {stage === 'add' && (
           <RecoveryPanel
             recoveries={recoveries}
